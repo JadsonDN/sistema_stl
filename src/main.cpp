@@ -180,7 +180,20 @@ int main() {
     Adm adm;
     Arquivo arq;
 
-    arq.carregar(loja, personagem);
+    cout << "1 - Continuar sessao" << endl;
+    cout << "2 - Nova sessao" << endl;
+    cout << "Escolha: ";
+    int opcaoSessao = lerOpcao();
+
+    if (opcaoSessao == 1) {
+        if (!arq.carregar(loja, personagem)) {
+            cout << "Nao existem dados salvos, continuando como nova cessão" << endl;
+        }
+    } else if (opcaoSessao == 2) {
+        cout << "Nova sessao iniciada." << endl;
+    } else {
+        cout << "Opcao invalida. Iniciando nova sessao." << endl;
+    }
 
     cout << "Bem-vindo! Dinheiro: " << personagem.dinheiro()
          << " | Peso: " << personagem.pesoAtual() << "/"

@@ -13,32 +13,32 @@ bool Arquivo::salvar(const Loja& loja, const Personagem& personagem) const {
         return false;
     }
 
-    out << "[LOJA]" << std::endl;
     const std::map<std::string, Item>& itensLoja = loja.itens();
     std::map<std::string, Item>::const_iterator itL;
     for (itL = itensLoja.begin(); itL != itensLoja.end(); ++itL) {
         const Item& item = itL->second;
-        out << item.getNome() << "|"
-            << item.getPreco() << "|"
-            << item.getPeso() << "|"
+        out << "LOJA;"
+            << item.getNome() << ";"
+            << item.getPreco() << ";"
+            << item.getPeso() << ";"
             << item.getQuantidade() << std::endl;
     }
 
-    out << "[PERSONAGEM]" << std::endl;
-    out << personagem.getNome() << "|"
-        << personagem.dinheiro() << "|"
+    out << "PERSONAGEM;"
+        << personagem.getNome() << ";"
+        << personagem.dinheiro() << ";"
         << personagem.pesoMax() << std::endl;
 
-    out << "[MOCHILA]" << std::endl;
     const Inventario& mochila = personagem.mochila();
     if (!mochila.vazio()) {
         const std::list<Item>& listaM = mochila.lista();
         std::list<Item>::const_iterator itM;
         for (itM = listaM.begin(); itM != listaM.end(); ++itM) {
             const Item& item = *itM;
-            out << item.getNome() << "|"
-                << item.getPreco() << "|"
-                << item.getPeso() << "|"
+            out << "MOCHILA;"
+                << item.getNome() << ";"
+                << item.getPreco() << ";"
+                << item.getPeso() << ";"
                 << item.getQuantidade() << std::endl;
         }
     }
@@ -54,33 +54,29 @@ bool Arquivo::carregar(Loja& loja, Personagem& personagem) {
     }
 
     std::string linha;
-    std::string secao = "";
+    bool viuLoja = false;
+    bool viuPersonagem = false;
+    bool viuMochila = false;
 
     while (std::getline(in, linha)) {
-        if (linha == "[LOJA]") {
-            secao = "LOJA";
-            loja.limpar();
-            continue;
-        }
-        if (linha == "[PERSONAGEM]") {
-            secao = "PERSONAGEM";
-            continue;
-        }
-        if (linha == "[MOCHILA]") {
-            secao = "MOCHILA";
-            continue;
-        }
         if (linha.empty()) {
             continue;
         }
 
-        if (secao == "LOJA") {
-            std::stringstream ss(linha);
+        std::stringstream ss(linha);
+        std::string tipo;
+        std::getline(ss, tipo, ';');
+
+        if (tipo == "LOJA") {
+            if (!viuLoja) {
+                loja.limpar();
+                viuLoja = true;
+            }
             std::string nome, precoStr, pesoStr, qtdStr;
-            std::getline(ss, nome, '|');
-            std::getline(ss, precoStr, '|');
-            std::getline(ss, pesoStr, '|');
-            std::getline(ss, qtdStr, '|');
+            std::getline(ss, nome, ';');
+            std::getline(ss, precoStr, ';');
+            std::getline(ss, pesoStr, ';');
+            std::getline(ss, qtdStr, ';');
 
             int preco = atoi(precoStr.c_str());
             double peso = atof(pesoStr.c_str());
@@ -90,48 +86,44 @@ bool Arquivo::carregar(Loja& loja, Personagem& personagem) {
             continue;
         }
 
-        if (secao == "PERSONAGEM") {
-            std::stringstream ss(linha);
+        if (tipo == "PERSONAGEM") {
             std::string nome, dinheiroStr, pesoMaxStr;
-            std::getline(ss, nome, '|');
-            std::getline(ss, dinheiroStr, '|');
-            std::getline(ss, pesoMaxStr, '|');
+            std::getline(ss, nome, ';');
+            std::getline(ss, dinheiroStr, ';');
+            std::getline(ss, pesoMaxStr, ';');
 
             int dinheiro = atoi(dinheiroStr.c_str());
             double pesoMax = atof(pesoMaxStr.c_str());
             personagem.setDinheiro(dinheiro);
             personagem.setPesoMax(pesoMax);
             (void)nome;
+            viuPersonagem = true;
             continue;
         }
 
-        if (secao == "MOCHILA") {
-            std::stringstream ss(linha);
+        if (tipo == "MOCHILA") {
+            if (!viuMochila) {
+                // mochila do personagem ja comeca vazia na sessao nova
+                viuMochila = true;
+            }
             std::string nome, precoStr, pesoStr, qtdStr;
-            std::getline(ss, nome, '|');
-            std::getline(ss, precoStr, '|');
-            std::getline(ss, pesoStr, '|');
-            std::getline(ss, qtdStr, '|');
+            std::getline(ss, nome, ';');
+            std::getline(ss, precoStr, ';');
+            std::getline(ss, pesoStr, ';');
+            std::getline(ss, qtdStr, ';');
 
             int preco = atoi(precoStr.c_str());
             double peso = atof(pesoStr.c_str());
             int qtd = atoi(qtdStr.c_str());
 
             if (qtd > 0) {
-                Inventario temp;
-                for (int i = 0; i < qtd; ++i) {
-                    temp.adicionar(Item(nome, preco, peso, 1));
-                }
-                const std::list<Item>& listaTemp = temp.lista();
-                std::list<Item>::const_iterator itT;
-                for (itT = listaTemp.begin(); itT != listaTemp.end(); ++itT) {
-                    personagem.mochila().adicionar(*itT);
-                }
+                personagem.mochila().adicionar(Item(nome, preco, peso, qtd));
             }
             continue;
         }
     }
 
     in.close();
+    (void)viuPersonagem;
     return true;
 }

@@ -52,3 +52,21 @@ Escreva com as suas palavras:
 - Um pedido que deu certo, e por que você acha que deu certo: a implementaçao do dados.txt para salvar os arquivos acredito que tenha sido muito bem aplicada funcionando muito bem logo de cara.
 - Um pedido que deu errado, o que veio errado e como você mudou o pedido: toda a parte da interface, mesmo eu pedindo de um geito que eu achava que estava bem explicado, ela foi gerada com diversos erros de qualidade de vida
 - Uma coisa que a IA sugeriu e você recusou, e por quê: 
+
+
+# Evolução
+
+
+# Arquivo
+- O que pedi à IA: uma analise atual do codgo listando os pontos de analise e se o salvamanto ja estava de acordo com as diretrises, ja que eu ja tinha inplementado a funcionalidade de inplementar e carregar
+- O que encontrei ao ler o código (ela fez o que eu pedi? algo veio
+diferente?): ela implementou de uma forma que o programa ficava com uma funcionalidade truncada, ja que nao tem como meu programa começar "vazio", ja que ele precisa de uma loja padrao, por isso pedi que ela acrecentassse uma primeira opçao de continuar cessao ou nova cessao, para que antes de tudo houvesse a escolha, e em nova cessao, fosse carregado nao um arquivo vazio mas a loja padrao.
+
+# Exceções
+- O que pedi à IA:
+- O que encontrei ao ler o código (onde lança, onde trata, o que o usuário vê):
+
+# Revisão
+- O que a IA apontou, e os dois problemas que corrigi:
+- Um problema que a IA apontou e eu não corrigi, e por quê (ou, se ela só
+acertou, uma coisa que ela errou):

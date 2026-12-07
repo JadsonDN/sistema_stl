@@ -1,16 +1,17 @@
 #include <fstream>
 #include <sstream>
 #include <cstdlib>
+#include <stdexcept>
 #include "Arquivo.hpp"
 
 Arquivo::Arquivo()
     : nomeArquivo("dados.txt") {
 }
 
-bool Arquivo::salvar(const Loja& loja, const Personagem& personagem) const {
+void Arquivo::salvar(const Loja& loja, const Personagem& personagem) const {
     std::ofstream out(nomeArquivo.c_str());
     if (!out.is_open()) {
-        return false;
+        throw std::runtime_error("Nao foi possivel abrir o arquivo para salvar");
     }
 
     const std::map<std::string, Item>& itensLoja = loja.itens();
@@ -44,19 +45,16 @@ bool Arquivo::salvar(const Loja& loja, const Personagem& personagem) const {
     }
 
     out.close();
-    return true;
 }
 
-bool Arquivo::carregar(Loja& loja, Personagem& personagem) {
+void Arquivo::carregar(Loja& loja, Personagem& personagem) {
     std::ifstream in(nomeArquivo.c_str());
     if (!in.is_open()) {
-        return false;
+        throw std::runtime_error("Nao existem dados salvos");
     }
 
     std::string linha;
     bool viuLoja = false;
-    bool viuPersonagem = false;
-    bool viuMochila = false;
 
     while (std::getline(in, linha)) {
         if (linha.empty()) {
@@ -77,6 +75,9 @@ bool Arquivo::carregar(Loja& loja, Personagem& personagem) {
             std::getline(ss, precoStr, ';');
             std::getline(ss, pesoStr, ';');
             std::getline(ss, qtdStr, ';');
+            if (nome.empty() || precoStr.empty() || pesoStr.empty() || qtdStr.empty()) {
+                throw std::runtime_error("Dados invalidos no arquivo");
+            }
 
             int preco = atoi(precoStr.c_str());
             double peso = atof(pesoStr.c_str());
@@ -91,26 +92,27 @@ bool Arquivo::carregar(Loja& loja, Personagem& personagem) {
             std::getline(ss, nome, ';');
             std::getline(ss, dinheiroStr, ';');
             std::getline(ss, pesoMaxStr, ';');
+            if (dinheiroStr.empty() || pesoMaxStr.empty()) {
+                throw std::runtime_error("Dados invalidos no arquivo");
+            }
 
             int dinheiro = atoi(dinheiroStr.c_str());
             double pesoMax = atof(pesoMaxStr.c_str());
             personagem.setDinheiro(dinheiro);
             personagem.setPesoMax(pesoMax);
             (void)nome;
-            viuPersonagem = true;
             continue;
         }
 
         if (tipo == "MOCHILA") {
-            if (!viuMochila) {
-                // mochila do personagem ja comeca vazia na sessao nova
-                viuMochila = true;
-            }
             std::string nome, precoStr, pesoStr, qtdStr;
             std::getline(ss, nome, ';');
             std::getline(ss, precoStr, ';');
             std::getline(ss, pesoStr, ';');
             std::getline(ss, qtdStr, ';');
+            if (nome.empty() || precoStr.empty() || pesoStr.empty() || qtdStr.empty()) {
+                throw std::runtime_error("Dados invalidos no arquivo");
+            }
 
             int preco = atoi(precoStr.c_str());
             double peso = atof(pesoStr.c_str());
@@ -124,6 +126,4 @@ bool Arquivo::carregar(Loja& loja, Personagem& personagem) {
     }
 
     in.close();
-    (void)viuPersonagem;
-    return true;
 }

@@ -60,7 +60,7 @@ Escreva com as suas palavras:
 # Arquivo
 - O que pedi à IA: uma analise atual do codgo listando os pontos de analise e se o salvamanto ja estava de acordo com as diretrises, ja que eu ja tinha inplementado a funcionalidade de inplementar e carregar
 - O que encontrei ao ler o código (ela fez o que eu pedi? algo veio
-diferente?): ela implementou de uma forma que o programa ficava com uma funcionalidade truncada, ja que nao tem como meu programa começar "vazio", ja que ele precisa de uma loja padrao, por isso pedi que ela acrecentassse uma primeira opçao de continuar cessao ou nova cessao, para que antes de tudo houvesse a escolha, e em nova cessao, fosse carregado nao um arquivo vazio mas a loja padrao.
+diferente?): ela implementou de uma forma que o programa ficava com uma funcionalidade truncada, ja que nao tem como meu programa começar "vazio", ja que ele precisa de uma loja padrao, por isso pedi que ela acrecentassse uma primeira opçao de continuar cessao ou nova cessao, para que antes de tudo houvesse a escolha, e em nova cessao, fosse carregado nao um arquivo vazio mas a loja padrao com os itens pre selecionados.
 
 # Exceções
 - O que pedi à IA:

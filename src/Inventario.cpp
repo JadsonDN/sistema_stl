@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <stdexcept>
 #include "Inventario.hpp"
 
 void Inventario::adicionar(const Item& item) {
@@ -10,19 +11,18 @@ void Inventario::adicionar(const Item& item) {
     mochila.push_back(item);
 }
 
-bool Inventario::remover1(const std::string& nome) {
+void Inventario::remover1(const std::string& nome) {
     Item fantasma(nome, 0, 0.0, 0);
     std::list<Item>::iterator it = std::find(mochila.begin(), mochila.end(), fantasma);
     if (it == mochila.end()) {
-        return false;
+        throw std::invalid_argument("Item nao encontrado na mochila");
     }
     int nova = it->getQuantidade() - 1;
     if (nova <= 0) {
         mochila.erase(it);
-        return true;
+        return;
     }
     it->setQuantidade(nova);
-    return true;
 }
 
 double Inventario::pesoTotal() const {

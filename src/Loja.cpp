@@ -1,3 +1,4 @@
+#include <stdexcept>
 #include "Loja.hpp"
 
 Loja::Loja() {
@@ -30,18 +31,17 @@ int Loja::quantidadeDe(const std::string& nome) const {
     return it->second.getQuantidade();
 }
 
-bool Loja::baixarEstoque(const std::string& nome) {
+void Loja::baixarEstoque(const std::string& nome) {
     std::map<std::string, Item>::iterator it = estoque.find(nome);
     if (it == estoque.end()) {
-        return false;
+        throw std::invalid_argument("Item nao encontrado na loja");
     }
     int nova = it->second.getQuantidade() - 1;
     if (nova <= 0) {
         estoque.erase(it);
-        return true;
+        return;
     }
     it->second.setQuantidade(nova);
-    return true;
 }
 
 void Loja::removerItem(const std::string& nome) {
@@ -50,9 +50,13 @@ void Loja::removerItem(const std::string& nome) {
 
 void Loja::aumentarEstoque(const std::string& nome, int quantidade) {
     std::map<std::string, Item>::iterator it = estoque.find(nome);
-    if (it != estoque.end() && quantidade > 0) {
-        it->second.setQuantidade(it->second.getQuantidade() + quantidade);
+    if (it == estoque.end()) {
+        throw std::invalid_argument("Item nao encontrado na loja");
     }
+    if (quantidade <= 0) {
+        throw std::invalid_argument("Quantidade invalida");
+    }
+    it->second.setQuantidade(it->second.getQuantidade() + quantidade);
 }
 
 void Loja::adicionarItem(const Item& novo) {

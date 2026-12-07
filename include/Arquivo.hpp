@@ -9,8 +9,8 @@ class Arquivo {
 public:
     Arquivo();
 
-    bool salvar(const Loja& loja, const Personagem& personagem) const;
-    bool carregar(Loja& loja, Personagem& personagem);
+    void salvar(const Loja& loja, const Personagem& personagem) const;
+    void carregar(Loja& loja, Personagem& personagem);
 
 private:
     std::string nomeArquivo;

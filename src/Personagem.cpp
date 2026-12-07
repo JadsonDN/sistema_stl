@@ -1,3 +1,4 @@
+#include <stdexcept>
 #include "Personagem.hpp"
 
 Personagem::Personagem(std::string nome, int dinheiro, double pesoMax)
@@ -20,27 +21,26 @@ double Personagem::pesoAtual() const {
     return inventario.pesoTotal();
 }
 
-ResultadoCompra Personagem::comprar(Loja& loja, const std::string& nome) {
+void Personagem::comprar(Loja& loja, const std::string& nome) {
     Item item;
     if (!loja.buscar(nome, item)) {
-        return ITEM_NAO_ENCONTRADO;
+        throw std::invalid_argument("Item nao encontrado");
     }
     if (item.getPreco() > dinheiroAtual) {
-        return SALDO_INSUFICIENTE;
+        throw std::invalid_argument("Saldo insuficiente");
     }
     if (pesoAtual() + item.getPeso() > pesoMaximo) {
-        return PESO_EXCEDIDO;
+        throw std::invalid_argument("Peso limite excedido");
     }
 
     dinheiroAtual -= item.getPreco();
     loja.baixarEstoque(nome);
     Item comprado(item.getNome(), item.getPreco(), item.getPeso(), 1);
     inventario.adicionar(comprado);
-    return COMPRA_OK;
 }
 
-bool Personagem::descartar(const std::string& nome) {
-    return inventario.remover1(nome);
+void Personagem::descartar(const std::string& nome) {
+    inventario.remover1(nome);
 }
 
 const Inventario& Personagem::mochila() const {

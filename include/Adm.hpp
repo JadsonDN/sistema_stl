@@ -9,10 +9,10 @@ class Adm {
 public:
     Adm();
 
-    bool autenticar(const std::string& senhaDigitada) const;
-    bool adicionar(Loja& loja, const Item& novo);
-    bool tirar1(Loja& loja, const std::string& nome);
-    bool removerTudo(Loja& loja, const std::string& nome);
+    void autenticar(const std::string& senhaDigitada) const;
+    void adicionar(Loja& loja, const Item& novo);
+    void tirar1(Loja& loja, const std::string& nome);
+    void removerTudo(Loja& loja, const std::string& nome);
 
 private:
     std::string senha;

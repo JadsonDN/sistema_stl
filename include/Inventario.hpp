@@ -8,7 +8,7 @@
 class Inventario {
 public:
     void adicionar(const Item& item);
-    bool remover1(const std::string& nome);
+    void remover1(const std::string& nome);
     double pesoTotal() const;
     bool vazio() const;
 

@@ -2,6 +2,7 @@
 #include <map>
 #include <list>
 #include <string>
+#include <stdexcept>
 #include "Item.hpp"
 #include "Loja.hpp"
 #include "Inventario.hpp"
@@ -71,17 +72,11 @@ void comprarItem(Personagem& personagem, Loja& loja) {
     cout << "Qual item deseja comprar? (Dinheiro: " << personagem.dinheiro() << ")" << endl;
     string nome = lerNome();
 
-    ResultadoCompra resultado = personagem.comprar(loja, nome);
-    if (resultado == COMPRA_OK) {
+    try {
+        personagem.comprar(loja, nome);
         cout << "Sucesso! " << nome << " comprada." << endl;
-    } else if (resultado == ITEM_NAO_ENCONTRADO) {
-        cout << "Item nao encontrado." << endl;
-        cout << "Voce voltou ao menu principal" << endl;
-    } else if (resultado == SALDO_INSUFICIENTE) {
-        cout << "Saldo insuficiente." << endl;
-        cout << "Voce voltou ao menu principal" << endl;
-    } else if (resultado == PESO_EXCEDIDO) {
-        cout << "Peso limite excedido." << endl;
+    } catch (const std::invalid_argument& e) {
+        cout << e.what() << endl;
         cout << "Voce voltou ao menu principal" << endl;
     }
 }
@@ -90,10 +85,11 @@ void usarDescartar(Personagem& personagem) {
     cout << "Qual item deseja usar/descartar? ";
     string nome = lerNome();
 
-    if (personagem.descartar(nome)) {
+    try {
+        personagem.descartar(nome);
         cout << "1 unidade de " << nome << " descartada." << endl;
-    } else {
-        cout << "Item nao encontrado na mochila." << endl;
+    } catch (const std::invalid_argument& e) {
+        cout << e.what() << endl;
         cout << "Voce voltou ao menu principal" << endl;
     }
 }
@@ -102,8 +98,10 @@ void areaAdm(Adm& adm, Loja& loja) {
     cout << "Senha: ";
     string senha = lerNome();
 
-    if (!adm.autenticar(senha)) {
-        cout << "Senha incorreta." << endl;
+    try {
+        adm.autenticar(senha);
+    } catch (const std::invalid_argument& e) {
+        cout << e.what() << endl;
         cout << "Voce voltou ao menu principal" << endl;
         return;
     }
@@ -132,28 +130,31 @@ void areaAdm(Adm& adm, Loja& loja) {
             if (!(cin >> quantidade)) { cin.clear(); cin.ignore(1000, '\n'); continue; }
             cin.ignore(1000, '\n');
 
-            if (adm.adicionar(loja, Item(nome, preco, peso, quantidade))) {
+            try {
+                adm.adicionar(loja, Item(nome, preco, peso, quantidade));
                 cout << "Item " << nome << " adicionado/atualizado." << endl;
-            } else {
-                cout << "Quantidade invalida." << endl;
+            } catch (const std::invalid_argument& e) {
+                cout << e.what() << endl;
             }
         } else if (opcao == 2) {
             string nome;
             cout << "Nome do item: ";
             nome = lerNome();
-            if (adm.tirar1(loja, nome)) {
+            try {
+                adm.tirar1(loja, nome);
                 cout << "1 unidade de " << nome << " retirada." << endl;
-            } else {
-                cout << "Item nao encontrado na loja." << endl;
+            } catch (const std::invalid_argument& e) {
+                cout << e.what() << endl;
             }
         } else if (opcao == 3) {
             string nome;
             cout << "Nome do item: ";
             nome = lerNome();
-            if (adm.removerTudo(loja, nome)) {
+            try {
+                adm.removerTudo(loja, nome);
                 cout << "Item " << nome << " removido do estoque." << endl;
-            } else {
-                cout << "Item nao encontrado na loja." << endl;
+            } catch (const std::invalid_argument& e) {
+                cout << e.what() << endl;
             }
         } else if (opcao == 4) {
             voltar = true;
@@ -186,8 +187,10 @@ int main() {
     int opcaoSessao = lerOpcao();
 
     if (opcaoSessao == 1) {
-        if (!arq.carregar(loja, personagem)) {
-            cout << "Nao existem dados salvos, continuando como nova cessão" << endl;
+        try {
+            arq.carregar(loja, personagem);
+        } catch (const std::runtime_error& e) {
+            cout << "Nao existem dados salvos, continuando como nova sessao" << endl;
         }
     } else if (opcaoSessao == 2) {
         cout << "Nova sessao iniciada." << endl;
@@ -217,8 +220,12 @@ int main() {
         } else if (opcao == 5) {
             areaAdm(adm, loja);
         } else if (opcao == 6) {
-            arq.salvar(loja, personagem);
-            sair = true;
+            try {
+                arq.salvar(loja, personagem);
+                sair = true;
+            } catch (const std::runtime_error& e) {
+                cout << e.what() << endl;
+            }
         } else {
             cout << "Opcao invalida" << endl;
             cout << "Voce voltou ao menu principal" << endl;

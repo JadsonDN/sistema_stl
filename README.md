@@ -63,10 +63,10 @@ Escreva com as suas palavras:
 diferente?): ela implementou de uma forma que o programa ficava com uma funcionalidade truncada, ja que nao tem como meu programa começar "vazio", ja que ele precisa de uma loja padrao, por isso pedi que ela acrecentassse uma primeira opçao de continuar cessao ou nova cessao, para que antes de tudo houvesse a escolha, e em nova cessao, fosse carregado nao um arquivo vazio mas a loja padrao com os itens pre selecionados.
 
 # Exceções
-- O que pedi à IA:
-- O que encontrei ao ler o código (onde lança, onde trata, o que o usuário vê):
+- O que pedi à IA: pedi para ter uma analise de como hoje eram tratados os erros, e depois pedi a implementaçao do tratamento com o try,catch e throw.
+- O que encontrei ao ler o código (onde lança, onde trata, o que o usuário vê): o throw lança sem a presença de cin e cout so retornando as mensagens de erro, o try e catch que so esta aplicado no main, esta tratando dos erros e ao encontrar exibindo a mensagem de erro, e o usuario so ve as messagens de erro com o e.what com o alerta de volta ao menu principal.
 
 # Revisão
-- O que a IA apontou, e os dois problemas que corrigi:
+- O que a IA apontou, e os dois problemas que corrigi: varios trechos no codgo onde era possivel adicionar, nomes invalidos, numeros negativos entre outras coisas. Corrigi uma leva de problemas envolvendo isso na primeira leva de correçao, e na segunda apareceu mais um desse mesmo estilo, com o ADM conseguindo adicionar um item com uma string em sua quantidade, sem mostrar o erro.
 - Um problema que a IA apontou e eu não corrigi, e por quê (ou, se ela só
-acertou, uma coisa que ela errou):
+acertou, uma coisa que ela errou): ela deu varias mudanças validas das quais tentei corrigir todas, as que eu nao aceitei foram so de formataçao do avisos de erro.

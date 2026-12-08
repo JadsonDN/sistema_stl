@@ -12,8 +12,17 @@ void Adm::autenticar(const std::string& senhaDigitada) const {
 }
 
 void Adm::adicionar(Loja& loja, const Item& novo) {
+    if (novo.getNome().empty()) {
+        throw std::invalid_argument("Nome vazio");
+    }
+    if (novo.getPreco() < 0) {
+        throw std::invalid_argument("Preco invalido");
+    }
+    if (novo.getPeso() < 0) {
+        throw std::invalid_argument("Peso invalido");
+    }
     if (novo.getQuantidade() <= 0) {
-        throw std::invalid_argument("Quantidade invalida");
+        throw std::invalid_argument("Quantidade do item para a loja invalida");
     }
     if (loja.existe(novo.getNome())) {
         loja.aumentarEstoque(novo.getNome(), novo.getQuantidade());

@@ -74,7 +74,7 @@ void comprarItem(Personagem& personagem, Loja& loja) {
 
     try {
         personagem.comprar(loja, nome);
-        cout << "Sucesso! " << nome << " comprada." << endl;
+        cout << "Compra realizada" << endl;
     } catch (const std::invalid_argument& e) {
         cout << e.what() << endl;
         cout << "Voce voltou ao menu principal" << endl;
@@ -135,6 +135,7 @@ void areaAdm(Adm& adm, Loja& loja) {
                 cout << "Item " << nome << " adicionado/atualizado." << endl;
             } catch (const std::invalid_argument& e) {
                 cout << e.what() << endl;
+                cout << "Voce voltou ao menu principal" << endl;
             }
         } else if (opcao == 2) {
             string nome;
@@ -145,6 +146,7 @@ void areaAdm(Adm& adm, Loja& loja) {
                 cout << "1 unidade de " << nome << " retirada." << endl;
             } catch (const std::invalid_argument& e) {
                 cout << e.what() << endl;
+                cout << "Voce voltou ao menu principal" << endl;
             }
         } else if (opcao == 3) {
             string nome;
@@ -155,12 +157,13 @@ void areaAdm(Adm& adm, Loja& loja) {
                 cout << "Item " << nome << " removido do estoque." << endl;
             } catch (const std::invalid_argument& e) {
                 cout << e.what() << endl;
+                cout << "Voce voltou ao menu principal" << endl;
             }
         } else if (opcao == 4) {
             voltar = true;
         } else {
             cout << "Opcao invalida" << endl;
-            cout << "Voce voltou ao menu" << endl;
+            cout << "Voce voltou ao menu principal" << endl;
         }
     }
 }
@@ -191,6 +194,8 @@ int main() {
             arq.carregar(loja, personagem);
         } catch (const std::runtime_error& e) {
             cout << "Nao existem dados salvos, continuando como nova sessao" << endl;
+        } catch (const std::invalid_argument& e) {
+            cout << e.what() << endl;
         }
     } else if (opcaoSessao == 2) {
         cout << "Nova sessao iniciada." << endl;

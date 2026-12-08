@@ -82,6 +82,12 @@ void Arquivo::carregar(Loja& loja, Personagem& personagem) {
             int preco = atoi(precoStr.c_str());
             double peso = atof(pesoStr.c_str());
             int qtd = atoi(qtdStr.c_str());
+            if (preco < 0 || peso < 0 || qtd < 0) {
+                throw std::invalid_argument("nao conpativel com valores negativos, voltando ao menu principal");
+            }
+            if (qtd <= 0) {
+                throw std::invalid_argument("Quantidade do item para a loja invalida, voltando ao menu principal");
+            }
 
             loja.adicionarItem(Item(nome, preco, peso, qtd));
             continue;
@@ -98,6 +104,9 @@ void Arquivo::carregar(Loja& loja, Personagem& personagem) {
 
             int dinheiro = atoi(dinheiroStr.c_str());
             double pesoMax = atof(pesoMaxStr.c_str());
+            if (dinheiro < 0 || pesoMax < 0) {
+                throw std::invalid_argument("nao conpativel com valores negativos, voltando ao menu principal");
+            }
             personagem.setDinheiro(dinheiro);
             personagem.setPesoMax(pesoMax);
             (void)nome;
@@ -117,6 +126,9 @@ void Arquivo::carregar(Loja& loja, Personagem& personagem) {
             int preco = atoi(precoStr.c_str());
             double peso = atof(pesoStr.c_str());
             int qtd = atoi(qtdStr.c_str());
+            if (preco < 0 || peso < 0 || qtd < 0) {
+                throw std::invalid_argument("nao conpativel com valores negativos, voltando ao menu principal");
+            }
 
             if (qtd > 0) {
                 personagem.mochila().adicionar(Item(nome, preco, peso, qtd));

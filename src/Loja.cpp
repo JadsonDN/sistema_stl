@@ -60,6 +60,9 @@ void Loja::aumentarEstoque(const std::string& nome, int quantidade) {
 }
 
 void Loja::adicionarItem(const Item& novo) {
+    if (novo.getQuantidade() <= 0) {
+        throw std::invalid_argument("Quantidade do item para a loja invalida");
+    }
     estoque[novo.getNome()] = novo;
 }
 

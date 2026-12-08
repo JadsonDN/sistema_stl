@@ -123,11 +123,29 @@ void areaAdm(Adm& adm, Loja& loja) {
             cout << "Nome: ";
             nome = lerNome();
             cout << "Preco: ";
-            if (!(cin >> preco)) { cin.clear(); cin.ignore(1000, '\n'); continue; }
+            if (!(cin >> preco)) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Preco invalido" << endl;
+                cout << "Voce voltou ao menu principal" << endl;
+                continue;
+            }
             cout << "Peso: ";
-            if (!(cin >> peso)) { cin.clear(); cin.ignore(1000, '\n'); continue; }
+            if (!(cin >> peso)) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Peso invalido" << endl;
+                cout << "Voce voltou ao menu principal" << endl;
+                continue;
+            }
             cout << "Quantidade inicial: ";
-            if (!(cin >> quantidade)) { cin.clear(); cin.ignore(1000, '\n'); continue; }
+            if (!(cin >> quantidade)) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Quantidade invalida" << endl;
+                cout << "Voce voltou ao menu principal" << endl;
+                continue;
+            }
             cin.ignore(1000, '\n');
 
             try {
